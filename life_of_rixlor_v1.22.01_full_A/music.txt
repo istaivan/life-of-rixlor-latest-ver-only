@@ -1,0 +1,357 @@
+LIFE OF RIXLOR — SUPPLEMENTAL MUSIC MANIFEST (music.txt)
+=======================================================
+These are the non-OST shuffle tracks (the "Istaivan corpus" pool by
+Doug Stoothoff / Douglas P. Stoothoff). They are SEPARATE from the
+eight-track Life of Rixlor original OST (which ships as
+bgm00_intro.mp3 ... bgm07_going_home.mp3).
+
+To enable them in-game, drop the audio files into assets/music/ using
+the FILENAME column below (bgm01.mp3 ... bgm26.mp3). The game already
+references these filenames; no code changes are needed once the files
+are present. Each track also links to its streaming pages for sourcing.
+
+FIELDS: filename | pool_key | title | artist | album | release_number | baseVolume
+        spotify | soundcloud | tidal | amazon | apple
+-------------------------------------------------------
+
+[1] bgm01.mp3
+  pool_key       : isv-ferromagnetic-frolic
+  title          : Ferromagnetic Frolic
+  artist         : Douglas P. Stoothoff
+  album          : Istaivan corpus · Wyrm Blaster title
+  release_number : CDLXXVI
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/4tUUQnWs1EA8Y0v7NI32Y8
+  soundcloud     : https://soundcloud.com/doug-stoothoff/ferromagnetic-frolic
+  tidal          : http://www.tidal.com/track/469275466
+  amazon         : https://www.amazon.com/dp/B0FVS8R2KL
+  apple          : https://geo.music.apple.com/us/album/ferromagnetic-frolic/1845846064?i=1845846215
+
+[2] bgm02.mp3
+  pool_key       : isv-inclining-mistakes
+  title          : Inclining To Outlive Mistakes
+  artist         : Douglas P. Stoothoff
+  album          : Istaivan corpus · Wyrm Blaster hi-score
+  release_number : CVI
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/6AEhkJD9ice9YaBs6APnrv
+  soundcloud     : https://soundcloud.com/doug-stoothoff/inclining-to-outlive-mistakes
+  tidal          : http://www.tidal.com/track/312286714
+  amazon         : https://www.amazon.com/dp/B0CGBMNF39
+  apple          : https://geo.music.apple.com/us/album/inclining-to-outlive-mistakes/1703882496?i=1703882497
+
+[3] bgm03.mp3
+  pool_key       : isv-hammer-and-anvil
+  title          : Hammer And Anvil
+  artist         : Douglas P. Stoothoff
+  album          : Smells Like Terran Spirit IV
+  release_number : CDLXXXII
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/0kkNK5JE7KxSMsr2NLwLOu
+  soundcloud     : https://soundcloud.com/doug-stoothoff/hammer-and-anvil
+  tidal          : https://tidal.com/album/467952320/track/467952321
+  amazon         : https://www.amazon.com/dp/B0FX1P82P4
+  apple          : https://music.apple.com/us/album/smells-like-terran-spirit-iv-hammer-and-anvil-single/1847933965
+
+[4] bgm04.mp3
+  pool_key       : isv-camelopard
+  title          : The Yearn Of A Camelopard
+  artist         : Douglas P. Stoothoff
+  album          : Istaivan corpus
+  release_number : CDLXXVIII
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/2rSsQT338noQqGT3XdrjNo
+  soundcloud     : https://soundcloud.com/doug-stoothoff/the-yearn-of-a-camelopard-the-turn-of-an-ambiguous-trick
+  tidal          : https://tidal.com/album/467540673/track/467540675
+  amazon         : 
+  apple          : https://music.apple.com/us/album/the-yearn-of-a-camelopard-the/1847324808
+
+[5] bgm05.mp3
+  pool_key       : isv-fairweather
+  title          : Fair-Weather Friend
+  artist         : Douglas P. Stoothoff
+  album          : Istaivan corpus · Clover Delve
+  release_number : CDLXVI
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/album/7vkc95s8OlTfWWrz1PkHLI
+  soundcloud     : https://soundcloud.com/doug-stoothoff/fair-weather-friend
+  tidal          : https://tidal.com/album/460489708/track/460489709
+  amazon         : https://www.amazon.com/dp/B0FR2ZNTD7
+  apple          : https://music.apple.com/us/album/fair-weather-friend/1839949085?i=1839949086
+
+[6] bgm06.mp3
+  pool_key       : isv-long-gones
+  title          : March Of The Long-Gones
+  artist         : Douglas P. Stoothoff
+  album          : Istaivan corpus · Clover Delve
+  release_number : CDLXXIV
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/6kadgyzTPT6GRu5CxfmIKM
+  soundcloud     : https://soundcloud.com/doug-stoothoff/march-of-the-long-gones
+  tidal          : https://tidal.com/album/465056791/track/465056792
+  amazon         : https://www.amazon.com/dp/B0FXRK63KL
+  apple          : https://music.apple.com/us/album/the-march-of-the-long-gones-submission-for/1844794875?i=1844794876
+
+[7] bgm07.mp3
+  pool_key       : isv-iron-marionettes
+  title          : Ascent Of The Iron Marionettes
+  artist         : Douglas P. Stoothoff
+  album          : Smells Like Terran Spirit II
+  release_number : CDLXXX
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/2latrelTkav1iutNRAECeS
+  soundcloud     : https://soundcloud.com/doug-stoothoff/ascent-of-the-iron-marionettes
+  tidal          : https://tidal.com/album/467952322/track/467952323
+  amazon         : 
+  apple          : https://music.apple.com/us/album/smells-like-terran-spirit-ii-ascent-of-the/1847933992
+
+[8] bgm08.mp3
+  pool_key       : isv-eternal-canticle
+  title          : Eternal Canticle Of The Guardians
+  artist         : Douglas P. Stoothoff
+  album          : Smells Like Terran Spirit V
+  release_number : CDLXXXIII
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/78nunkCkRUcp5dnpra8QTR
+  soundcloud     : https://soundcloud.com/doug-stoothoff/eternal-canticle-of-the-guardians
+  tidal          : https://tidal.com/album/467952455/track/467952456
+  amazon         : 
+  apple          : https://music.apple.com/us/album/smells-like-terran-spirit-v-eternal-canticle-of/1848018004
+
+[9] bgm09.mp3
+  pool_key       : isv-river-qix
+  title          : River Qix Waterfall
+  artist         : Douglas P. Stoothoff
+  album          : Istaivan corpus · Clover Delve title
+  release_number : CDLXV
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/0FFlD1pM5N7JHkIfpnWebH
+  soundcloud     : https://soundcloud.com/doug-stoothoff/river-qix-waterfall
+  tidal          : https://tidal.com/album/460375562/track/460375563
+  amazon         : 
+  apple          : https://music.apple.com/us/album/river-qix-waterfall-single/1839768157
+
+[10] bgm10.mp3
+  pool_key       : isv-platypus
+  title          : Platypus (Alpha Remaster)
+  artist         : Douglas P. Stoothoff
+  album          : Strastьnъ / Strastĭnŭ
+  release_number : CCXXXIX
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/1436NwAXQFPXIxIL6Za1E3
+  soundcloud     : https://soundcloud.com/doug-stoothoff/platypus-alpha-remaster
+  tidal          : http://www.tidal.com/track/483871684
+  amazon         : https://music.amazon.com/tracks/B0GBH3M5KH
+  apple          : https://geo.music.apple.com/us/album/platypus-alpha-remaster/1863247843?i=1863247844
+
+[11] bgm11.mp3
+  pool_key       : isv-halcyon-serenity
+  title          : Halcyon Serenity
+  artist         : Douglas P. Stoothoff
+  album          : Palimpsest of Fallen Hegemony
+  release_number : CCXXXIX
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/28SBb88auGLqAlPyGvnDAg
+  soundcloud     : https://soundcloud.com/doug-stoothoff/palimpsest-of-fallen-hegemony-02-halcyon-serenity
+  tidal          : http://www.tidal.com/track/422826732
+  amazon         : https://music.amazon.com/albums/B0DZVZVB6T/?trackAsin=B0DZVZ39YF
+  apple          : https://geo.music.apple.com/us/album/palimpsest-of-fallen-hegemony-halcyon-serenity/1805368293?i=1805368296
+
+[12] bgm12.mp3
+  pool_key       : isv-harmless
+  title          : See, But I'm Harmless
+  artist         : Douglas P. Stoothoff
+  album          : Strastьnъ / Strastĭnŭ
+  release_number : CCXXVIII
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/5YlDf4tBVmbRMN9WovxwF0
+  soundcloud     : https://soundcloud.com/doug-stoothoff/see-but-im-harmless-very-slight-alpha
+  tidal          : http://www.tidal.com/track/483871211
+  amazon         : https://www.amazon.com/dp/B0GBH43XBJ
+  apple          : https://geo.music.apple.com/us/album/see-but-im-harmless-very-slight-alpha/1863241536?i=1863241537
+
+[13] bgm13.mp3
+  pool_key       : isv-rumbling-cave
+  title          : Rumbling Cave
+  artist         : Douglas P. Stoothoff
+  album          : ŠeššEšrā
+  release_number : 376
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/4P6WXyeujwGarUw250Fx20
+  soundcloud     : https://soundcloud.com/doug-stoothoff/rumbling-cave-submission-for-weekly-note-composing-jam-2-for-itchio-hosted-by-emscottish-electro-final
+  tidal          : http://www.tidal.com/track/414224718
+  amazon         : https://www.amazon.com/dp/B0DV91G6ZB
+  apple          : https://geo.music.apple.com/us/album/rumbling-cave-submission-for-weekly-note-composing/1793386534?i=1793386535
+
+[14] bgm14.mp3
+  pool_key       : isv-death-snail
+  title          : Inexorable Death-Snail
+  artist         : Douglas P. Stoothoff
+  album          : ŠinEšrā
+  release_number : 342
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/6Wddhus5sKYxg6hz4D504L
+  soundcloud     : https://soundcloud.com/doug-stoothoff/inexorable-death-snail
+  tidal          : http://www.tidal.com/track/392877453
+  amazon         : https://music.amazon.com/albums/B0DJXXKHWW
+  apple          : https://geo.music.apple.com/us/album/inexorable-death-snail-for-spooky-tune-jam-hosted-by/1773739802?i=1773739803
+
+[15] bgm15.mp3
+  pool_key       : isv-death-knight-intro
+  title          : The Death Knight — Intro
+  artist         : Douglas P. Stoothoff
+  album          : ŠalāšEšrā
+  release_number : 344
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/0duXHKgnIbGEDqVbC8LbWh
+  soundcloud     : https://soundcloud.com/doug-stoothoff/the-death-knight-00-intro-impressions-comp-jam-1-hosted-by-kaleoverlord-itchio
+  tidal          : http://www.tidal.com/track/394832034
+  amazon         : https://www.amazon.com/dp/B0DKHLZRNK
+  apple          : https://geo.music.apple.com/us/album/the-death-knight-00-intro-submission-for-impressions/1775645389?i=1775645390
+
+[16] bgm16.mp3
+  pool_key       : isv-aubergine
+  title          : Wandering The Aubergine Threads Of Madness
+  artist         : Douglas P. Stoothoff
+  album          : ŠalāšEšrā
+  release_number : 347
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/3HlVHybvLzP79uxUpEUjkA
+  soundcloud     : https://soundcloud.com/doug-stoothoff/the-death-knight-01-wandering-the-aubergine-threads-of-madness-impressions-comp-jam-1-hosted-by-kaleoverlord-itchio
+  tidal          : http://www.tidal.com/track/394919626
+  amazon         : https://www.amazon.com/dp/B0DKJZMFCS
+  apple          : https://geo.music.apple.com/us/album/the-death-knight-01-wandering-the-aubergine/1775698184?i=1775698185
+
+[17] bgm17.mp3
+  pool_key       : isv-palisandbox
+  title          : Palisandbox
+  artist         : Douglas P. Stoothoff
+  album          : ŠalāšEšrā
+  release_number : 345
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/27ALFGbATfDbbyEq7kfzLA
+  soundcloud     : https://soundcloud.com/doug-stoothoff/palisandbox-submission-for-sandbox-ost-jam-hosted-by-lonerabbit-itchio
+  tidal          : http://www.tidal.com/track/394506701
+  amazon         : https://www.amazon.com/dp/B0DKCYLPXF
+  apple          : https://geo.music.apple.com/us/album/palisandbox-submission-for-sandbox-original-soundtrack/1775172897?i=1775172898
+
+[18] bgm18.mp3
+  pool_key       : isv-gomboc
+  title          : Waiting For The Righting Of The Gömböc
+  artist         : Douglas P. Stoothoff
+  album          : Ḫamišešrā
+  release_number : 363
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/4uuK2cjVLoPIYqttHC8iYM
+  soundcloud     : https://soundcloud.com/doug-stoothoff/waiting-for-the-righting-of-the-gomboc-submission-for-friendly-music-jam-3-for-itchio-dec-2024
+  tidal          : http://www.tidal.com/track/405882791
+  amazon         : https://www.amazon.com/dp/B0DQHMRTPN
+  apple          : https://geo.music.apple.com/us/album/waiting-for-the-righting-of-the-g%C3%B6mb%C3%B6c/1785744584?i=1785744585
+
+[19] bgm19.mp3
+  pool_key       : isv-heros-fall
+  title          : The Hero's Fall
+  artist         : Douglas P. Stoothoff
+  album          : SebēšEšrā
+  release_number : 384
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/2WedmqQwPlgspkUBveGRaO
+  soundcloud     : https://soundcloud.com/doug-stoothoff/the-heros-fall-submission-for-weekly-note-composing-jam-5-hosted-by-emscottish-for-itchio-february-2025
+  tidal          : http://www.tidal.com/track/417936134
+  amazon         : https://music.amazon.com/albums/B0DX779QPJ
+  apple          : https://geo.music.apple.com/us/album/the-heros-fall-submission-for-weekly-note-composing/1796952438?i=1796952589
+
+[20] bgm20.mp3
+  pool_key       : isv-moments-acoustic
+  title          : Moments Before Disaster (Acoustic)
+  artist         : Douglas P. Stoothoff
+  album          : ŠeššEšrā
+  release_number : 370
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/0x14iIjqQpB4UxIm6c2tbP
+  soundcloud     : https://soundcloud.com/doug-stoothoff/moments-before-disaster-submission-for-weekly-note-composing-jam-2-for-itchio-january-2025
+  tidal          : http://www.tidal.com/track/412895046
+  amazon         : https://www.amazon.com/dp/B0DTKH1K8L
+  apple          : https://geo.music.apple.com/us/album/moments-before-disaster-submission-for-weekly-note/1792137360?i=1792137361
+
+[21] bgm21.mp3
+  pool_key       : isv-dwarvenhome
+  title          : Dwarvenhome Buddy Castle
+  artist         : Douglas P. Stoothoff
+  album          : Kantakainen
+  release_number : 545
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/4rUrtUohLjq7Licl2iuWPA
+  soundcloud     : https://soundcloud.com/doug-stoothoff/dwarvenhome-buddy-castle
+  tidal          : http://www.tidal.com/track/508282024
+  amazon         : https://music.amazon.com/tracks/B0GT2PQT61
+  apple          : https://geo.music.apple.com/us/album/dwarvenhome-buddy-castle/1886458120?i=1886458132
+
+[22] bgm22.mp3
+  pool_key       : isv-stratospheric
+  title          : Stratospheric Starkness
+  artist         : Douglas P. Stoothoff
+  album          : Milostivъ / Milostivŭ
+  release_number : 522
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/1JQdKr52lmtlDBDWjwnMPt
+  soundcloud     : https://soundcloud.com/doug-stoothoff/mirror-fall-ost-06-stratospheric-starkness
+  tidal          : http://www.tidal.com/track/492594992
+  amazon         : https://music.amazon.com/tracks/B0GK17XN51
+  apple          : https://geo.music.apple.com/us/album/mirror-fall-official-original-soundtrack-06-stratospheric/1871886173?i=1871886174
+
+[23] bgm23.mp3
+  pool_key       : isv-not-good
+  title          : Oh That's Really Not Good
+  artist         : Douglas P. Stoothoff
+  album          : Strastьnъ / Strastĭnŭ
+  release_number : 512
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/4DJ9ambpTPFYCm58hUtnZA
+  soundcloud     : https://soundcloud.com/doug-stoothoff/oh-thats-really-not-good
+  tidal          : http://www.tidal.com/track/488336122
+  amazon         : https://www.amazon.com/dp/B0GFTSL8HR
+  apple          : https://geo.music.apple.com/us/album/oh-thats-really-not-good/1867696765?i=1867696768
+
+[24] bgm24.mp3
+  pool_key       : isv-dark-forest
+  title          : Dark Forest Walk
+  artist         : Douglas P. Stoothoff
+  album          : QuinDeka
+  release_number : 241
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/17N89677hpLxqm8fUk9RWf
+  soundcloud     : https://soundcloud.com/doug-stoothoff/dark-forest-walk
+  tidal          : http://www.tidal.com/track/345184633
+  amazon         : https://music.amazon.com/albums/B0CVDXHW71
+  apple          : https://geo.music.apple.com/us/album/dark-forest-walk/1730862445?i=1730862446
+
+[25] bgm25.mp3
+  pool_key       : isv-radiant-reverie
+  title          : Radiant Reverie
+  artist         : Douglas P. Stoothoff
+  album          : QuinDeka
+  release_number : 251
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/0sQWWAvPs89M6xjXXjOpLT
+  soundcloud     : https://soundcloud.com/doug-stoothoff/radiant-reverie
+  tidal          : http://www.tidal.com/track/349120398
+  amazon         : https://music.amazon.com/albums/B0CWJVP8D1
+  apple          : https://geo.music.apple.com/us/album/radiant-reverie/1733144894?i=1733144896
+
+[26] bgm26.mp3
+  pool_key       : isv-hell-locked
+  title          : Hell Is Locked From The Inside
+  artist         : Douglas P. Stoothoff
+  album          : TreDeka
+  release_number : 211
+  baseVolume     : 0.45
+  spotify        : https://open.spotify.com/track/6GC0ssTovsHVtzdotoBD2S
+  soundcloud     : https://soundcloud.com/doug-stoothoff/hell-is-locked-from-the-inside
+  tidal          : http://www.tidal.com/track/337026469
+  amazon         : https://music.amazon.com/albums/B0CQXFB3GX
+  apple          : https://geo.music.apple.com/us/album/hell-is-locked-from-the-inside/1722991005?i=1722
+
+-------------------------------------------------------
+Total supplemental tracks: 26  (bgm01.mp3 .. bgm26.mp3)
+OST (separate, already shipped): bgm00_intro.mp3 .. bgm07_going_home.mp3

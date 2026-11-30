@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Life of Rixlor — v1.34</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<!-- v0.8.10: Earliest-possible crash trap. Runs BEFORE phaser.min.js
+     even loads, so it wraps requestAnimationFrame globally and ensures
+     Phaser's render loop is wrapped from the very first frame. The
+     full diagnostic trap in main.js layers on top of this. -->
+<script>
+(function () {
+  'use strict';
+  var NULL_PROP_RE = /Cannot read propert(?:y|ies) of (?:null|undefined) \(reading ['"](\w+)['"]\)/;
+  var KNOWN_PROPS = {
+    cut:1, cutX:1, cutY:1, cutWidth:1, cutHeight:1,
+    length:1, width:1, height:1,
+    frame:1, texture:1, canvas:1, source:1, image:1,
+    u0:1, v0:1, u1:1, v1:1,
+    data:1, glTexture:1, gl:1, pipeline:1,
+    sourceIndex:1, pma:1
+  };
+  function isPhaserCrash(msg, stack) {
+    var m = NULL_PROP_RE.exec(msg || '');
+    if (!m) return false;
+    if (!stack) {
+      // Without a stack we can't be sure; only trap if it's a known prop name
+      // AND the property is one Phaser's renderer specifically touches.
+      return KNOWN_PROPS[m[1]] ? m[1] : false;
+    }
+    // Critical: only trap errors that ORIGINATED INSIDE phaser.min.js.
+    // The stack's FIRST frame is where the throw happened. If it's our code,
+    // we must NOT swallow it (that would hide real bugs and produce black
+    // screens with no diagnostic). Only swallow when the throw site itself
+    // is inside Phaser's minified bundle.
+    var firstFrame = stack.split('\n').slice(0, 3).join(' ');
+    var isRendererFrame = /phaser\.min\.js/.test(firstFrame);
+    if (!isRendererFrame) return false;
+    // Within Phaser, accept any null-prop crash (the property names vary
+    // across Phaser versions; what matters is that the throw site is in
+    // Phaser's renderer, not in our scene code).
+    return m[1];
+  }
+  window.__RIXLOR_PRETRAP = { count: 0 };
+  function logged(prop, msg, stack) {
+    window.__RIXLOR_PRETRAP.count++;
+    if (window.__RIXLOR_PRETRAP.count <= 4) {
+      console.warn('[Rixlor pretrap] caught null-prop (' + prop + '): ' + msg);
+      if (stack) console.warn(stack);
+    }
+  }
+  // Sync error event
+  window.addEventListener('error', function (e) {
+    var msg = (e && e.message) || (e && e.error && e.error.message) || '';
+    var stack = e && e.error && e.error.stack;
+    var prop = isPhaserCrash(msg, stack);
+    if (prop) {
+      logged(prop, msg, stack);
+      e.preventDefault();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      return false;
+    }
+  }, true);
+  // Wrap requestAnimationFrame — bullet-proof, catches errors INSIDE the render loop
+  var _raf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = function (cb) {
+    return _raf(function (ts) {
+      try { cb(ts); }
+      catch (err) {
+        var msg = (err && err.message) || String(err);
+        var stack = err && err.stack;
+        var prop = isPhaserCrash(msg, stack);
+        if (prop) { logged(prop, msg, stack); return; }
+        throw err;
+      }
+    });
+  };
+})();
+</script>
+<style>
+  :root {
+    --ink-bone:   #d8c9a7;
+    --ink-brass:  #b8893c;
+    --ink-blood:  #6a1212;
+    --ink-rust:   #8a3a14;
+    --ink-deep:   #0b0805;
+    --ink-paper:  #1a140e;
+    --ink-mist:   #5c5044;
+    --ink-stone:  #2a221a;
+    --ink-fist:   #c46a18;
+    --ink-takalu: #88c8c0;
+  }
+  html, body {
+    margin: 0; padding: 0; height: 100%; width: 100%;
+    background: #000;
+    color: var(--ink-bone);
+    font-family: 'Cormorant Garamond', 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+    overflow: hidden;
+  }
+  #game-root {
+    position: fixed; inset: 0;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at center, #0b0805 0%, #000 100%);
+  }
+  #game-root canvas {
+    display: block;
+    max-width: 100vw;
+    max-height: 100vh;
+  }
+  /* ── Music attribution band — bottom-right corner, always visible ── */
+  #np-band {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 9999;
+    max-width: 360px;
+    padding: 10px 14px;
+    background: rgba(11, 8, 5, 0.78);
+    border: 1px solid var(--ink-brass);
+    border-radius: 2px;
+    color: var(--ink-bone);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 13px;
+    line-height: 1.35;
+    backdrop-filter: blur(3px);
+    box-shadow: 0 0 24px rgba(106, 18, 18, 0.25), inset 0 0 0 1px rgba(184,137,60,0.12);
+    pointer-events: auto;
+    user-select: none;
+  }
+  #np-band .np-row1 {
+    display: flex; align-items: baseline; gap: 8px;
+    border-bottom: 1px dotted rgba(184,137,60,0.35);
+    padding-bottom: 4px; margin-bottom: 6px;
+  }
+  #np-band .np-tag {
+    color: var(--ink-brass);
+    font-variant: small-caps;
+    letter-spacing: 1.5px;
+    font-size: 10px;
+    flex: 0 0 auto;
+  }
+  #np-band .np-title {
+    flex: 1 1 auto;
+    color: var(--ink-bone);
+    font-style: italic;
+    font-size: 14px;
+    text-shadow: 0 0 6px rgba(196,106,24,0.18);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #np-band .np-rel {
+    flex: 0 0 auto;
+    color: var(--ink-mist);
+    font-size: 11px;
+  }
+  #np-band .np-row2 {
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+  }
+  #np-band .np-artist {
+    color: var(--ink-mist);
+    font-size: 11px;
+    margin-right: 6px;
+  }
+  #np-band .svc {
+    display: inline-block;
+    padding: 2px 7px;
+    border: 1px solid var(--ink-brass);
+    border-radius: 2px;
+    font-size: 10px;
+    font-variant: small-caps;
+    letter-spacing: 1px;
+    text-decoration: none;
+    color: var(--ink-bone);
+    background: transparent;
+    transition: background 120ms, color 120ms;
+    cursor: pointer;
+  }
+  #np-band .svc:hover { background: var(--ink-brass); color: #000; }
+  #np-band .svc.disabled {
+    opacity: 0.28;
+    cursor: default;
+    pointer-events: none;
+    border-color: var(--ink-mist);
+    color: var(--ink-mist);
+  }
+  #np-band .svc.spotify { border-color: #1DB954; color: #1DB954; }
+  #np-band .svc.spotify:hover { background: #1DB954; color: #000; }
+  #np-band .svc.apple { border-color: #FA243C; color: #FA243C; }
+  #np-band .svc.apple:hover { background: #FA243C; color: #000; }
+  #np-band .svc.soundcloud { border-color: #FF7700; color: #FF7700; }
+  #np-band .svc.soundcloud:hover { background: #FF7700; color: #000; }
+  #np-band .svc.tidal { border-color: #d8d8d8; color: #d8d8d8; }
+  #np-band .svc.tidal:hover { background: #d8d8d8; color: #000; }
+  #np-band .svc.amazon { border-color: #FF9900; color: #FF9900; }
+  #np-band .svc.amazon:hover { background: #FF9900; color: #000; }
+  #np-band .svc.bandcamp { border-color: #629aa9; color: #629aa9; }
+  #np-band .svc.bandcamp:hover { background: #629aa9; color: #000; }
+  #np-band .svc.itch { border-color: #fa5c5c; color: #fa5c5c; }
+  #np-band .svc.itch:hover { background: #fa5c5c; color: #000; }
+  #np-band .np-help {
+    margin-top: 6px;
+    color: var(--ink-mist);
+    font-size: 10px;
+    font-variant: small-caps;
+    letter-spacing: 1px;
+  }
+  /* ── Initials entry overlay (HTML on top of Phaser canvas) ── */
+  #initials-overlay {
+    position: fixed; inset: 0;
+    z-index: 8000;
+    display: none;
+    place-items: center;
+    background: rgba(0,0,0,0.78);
+    backdrop-filter: blur(2px);
+    color: var(--ink-bone);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+  #initials-overlay.active { display: grid; }
+  #initials-overlay .panel {
+    border: 1px double var(--ink-brass);
+    background: var(--ink-paper);
+    padding: 28px 36px;
+    box-shadow: 0 0 60px rgba(106,18,18,0.4), inset 0 0 0 1px rgba(184,137,60,0.12);
+    text-align: center;
+  }
+  #initials-overlay h2 {
+    font-variant: small-caps;
+    letter-spacing: 4px;
+    color: var(--ink-brass);
+    margin: 0 0 18px;
+  }
+  #initials-overlay .slots {
+    display: flex; gap: 16px; justify-content: center; margin: 18px 0;
+  }
+  #initials-overlay .slot {
+    width: 64px; height: 90px;
+    border: 1px solid var(--ink-brass);
+    display: grid; place-items: center;
+    font-size: 56px; font-family: 'Courier New', monospace;
+    color: var(--ink-bone);
+    background: #0a0805;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+  #initials-overlay .slot.active {
+    border-color: var(--ink-blood);
+    box-shadow: 0 0 18px rgba(106,18,18,0.6);
+  }
+  #initials-overlay .slot::before,
+  #initials-overlay .slot::after {
+    content: '▲';
+    position: absolute;
+    left: 50%; transform: translateX(-50%);
+    color: var(--ink-mist);
+    font-size: 14px;
+  }
+  #initials-overlay .slot::before { top: -18px; }
+  #initials-overlay .slot::after { bottom: -18px; content: '▼'; }
+  #initials-overlay .slot.active::before,
+  #initials-overlay .slot.active::after { color: var(--ink-brass); }
+  #initials-overlay .help {
+    color: var(--ink-mist); font-size: 12px; margin-top: 12px;
+    font-variant: small-caps; letter-spacing: 1.5px;
+  }
+</style>
+</head>
+<body>
+  <div id="game-root"></div>
+
+  <!-- Music attribution band (HTML, sits on top of Phaser canvas) -->
+  <div id="np-band">
+    <div class="np-row1">
+      <span class="np-tag">♪ Now Playing</span>
+      <span class="np-title" id="np-title">—</span>
+      <span class="np-rel" id="np-rel"></span>
+    </div>
+    <div class="np-row2">
+      <span class="np-artist" id="np-artist"></span>
+      <a class="svc spotify"    id="svc-spotify"    target="_blank" rel="noopener">Spotify</a>
+      <a class="svc apple"      id="svc-apple"      target="_blank" rel="noopener">Apple</a>
+      <a class="svc soundcloud" id="svc-soundcloud" target="_blank" rel="noopener">Sound·</a>
+      <a class="svc tidal"      id="svc-tidal"      target="_blank" rel="noopener">Tidal</a>
+      <a class="svc amazon"     id="svc-amazon"     target="_blank" rel="noopener">Amazon</a>
+      <a class="svc bandcamp"   id="svc-bandcamp"   target="_blank" rel="noopener">Bandcamp</a>
+      <a class="svc itch"       id="svc-itch"       target="_blank" rel="noopener">itch.io</a>
+    </div>
+    <div class="np-help">[M] shuffle &nbsp;·&nbsp; [N] mute &nbsp;·&nbsp; [,] vol- &nbsp;·&nbsp; [.] vol+</div>
+  </div>
+
+  <!-- Initials entry (HTML overlay; Phaser pushes/pulls focus) -->
+  <div id="initials-overlay">
+    <div class="panel">
+      <h2>The Whetstone Bears Thy Name</h2>
+      <div class="slots">
+        <div class="slot active" data-idx="0">A</div>
+        <div class="slot" data-idx="1">A</div>
+        <div class="slot" data-idx="2">A</div>
+      </div>
+      <div class="help">↑↓ change · ←→ slot · ENTER confirm · scroll on slot also works</div>
+    </div>
+  </div>
+
+  <!-- Phaser 3 from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.70.0/phaser.min.js"></script>
+
+  <!-- ── three.js 0.158.0 via ES Module + importmap ─────────────────────────
+       v1.13: switched from the deprecated UMD build (build/three.min.js,
+       which prints "Scripts build/three.js are deprecated with r150+, and
+       will be removed with r160" and was indeed dropped in r160). The
+       importmap below tells the browser to resolve `import "three"` to
+       the ES Module bundle at unpkg, which is the canonical path going
+       forward. A tiny inline module imports THREE and assigns it to
+       window.THREE so the rest of the codebase (which uses global.THREE
+       from when this was a UMD script tag) keeps working unchanged.
+       Pinned to 0.158.0 — the version this codebase tested with. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.158.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    window.THREE = THREE;
+    // Signal to the rest of the loader that THREE is ready. main.js waits
+    // on this flag before constructing the Phaser game (otherwise scenes
+    // that reference global.THREE in create() race the module load).
+    window.__THREE_READY__ = true;
+    window.dispatchEvent(new Event('three-ready'));
+  </script>
+
+  <!-- The game -->
+  <script src="src/MusicManager.js"></script>
+  <script src="src/SFXManager.js"></script>
+  <script src="src/TouchInput.js"></script>
+  <script src="src/lore.js"></script>
+  <script src="src/SaveSystem.js"></script>
+  <script src="src/MoneyManager.js"></script>
+  <script src="src/TransmissionCard.js"></script>
+  <script src="src/HelpOverlay.js"></script>
+  <script src="src/RixlorEntity.js"></script>
+  <script src="src/TacticSystem.js"></script>
+  <script src="src/SquadRoster.js"></script>
+  <script src="src/ReliefWasm.js"></script>
+  <script src="src/ShipFactory.js"></script>
+  <script src="src/Inspect3D.js"></script>
+  <script src="src/scenes/BootScene.js"></script>
+  <script src="src/scenes/SplashScene.js"></script>
+  <script src="src/scenes/MinesScene.js"></script>
+  <script src="src/scenes/DreamScene.js"></script>
+  <script src="src/scenes/FirenightScene.js"></script>
+  <script src="src/scenes/SpelljammerScene.js"></script>
+  <script src="src/scenes/BattleScene.js"></script>
+  <script src="src/scenes/ChoosingRoomScene.js"></script>
+  <script src="src/scenes/InterludeScene.js"></script>
+  <script src="src/scenes/SquadSelectScene.js"></script>
+  <script src="src/scenes/GoingHomeScene.js"></script>
+  <script src="src/scenes/GorrhastScene.js"></script>
+  <script src="src/scenes/OverlandScene.js"></script>
+  <script src="src/scenes/GrValdhTowerScene.js"></script>
+  <script src="src/scenes/LakeMemScene.js"></script>
+  <script src="src/scenes/EpilogueScene.js"></script>
+  <script src="src/scenes/AshCourtScene.js"></script>
+  <script src="src/scenes/ReportCardScene.js"></script>
+  <script src="src/scenes/HighScoreScene.js"></script>
+  <script src="src/scenes/FestivalScene.js"></script>
+  <script src="src/scenes/DeckGreetScene.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

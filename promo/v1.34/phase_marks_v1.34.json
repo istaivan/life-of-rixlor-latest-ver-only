@@ -1,0 +1,21 @@
+{
+  "version": "1.34",
+  "phaseMarks": {
+    "title": 0,
+    "MinesOfJord": 8,
+    "TakaluDream1": 68,
+    "SpelljammerTransit": 88,
+    "BattleOfTheRains": 102,
+    "StormCoastVael": 146,
+    "BattleGlassMarches": 196,
+    "TakaluDream2": 236,
+    "ChoosingRoom": 250,
+    "BattleOfTheLava": 262,
+    "CinderLadderSurface": 306,
+    "BattleCinderLadder": 358,
+    "GrValdhTower": 398,
+    "FallOfOldThalos": 412,
+    "AshCourt": 456,
+    "HighScoreHall": 468
+  }
+}

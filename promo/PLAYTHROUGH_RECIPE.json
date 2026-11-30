@@ -1,0 +1,37 @@
+{
+  "gameTitle": "Life of Rixlor",
+  "slug": "LifeOfRixlor",
+  "version": "1.22.01",
+  "utilityVersion": "0.19",
+  "engine": "Phaser 3 + Three.js Cutscenes + ReliefWasm",
+  "liveDir": "life_of_rixlor_v1.22.01_full_A",
+  "entry": "life_of_rixlor_v1.22.01_full_A/index.html",
+  "musicHud": {
+    "selectors": ["#np-band", "#np-title", "#np-rel", "#np-artist"],
+    "manager": "window.MUSIC",
+    "catalog": "window.RIXLOR_OST + window.ISTAIVAN_POOL",
+    "trackCount": 34,
+    "tracksPerVideo": 12
+  },
+  "controls": {
+    "mines": "Arrows / hjkl / yubn move · bump attack · g pickup · o/c doors · i inventory · e equipment · > descend",
+    "battle": "Click squad + tile to move/attack · T tactics menu · J skirmisher jump · O Lake-Mem sluice · E end turn",
+    "meta": "M shuffle music · N mute SFX · ? help · ←/→ splash pages · ←/→ Choosing Room"
+  },
+  "durationSecs": 300,
+  "fps": 30,
+  "waypoints": [
+    "wp01_mines_jord (26s)",
+    "wp02_dream_takalu_fire (24s)",
+    "wp03_battle_rains (28s)",
+    "wp04_spelljammer_voyage (24s)",
+    "wp05_mines_vael_coast (26s)",
+    "wp06_battle_lava (28s)",
+    "wp07_tower_grvaldh (24s)",
+    "wp08_battle_thalos_siege (28s)",
+    "wp09_choosing_room (24s)",
+    "wp10_ash_court_report (26s)",
+    "wp11_title_and_splashes (22s)",
+    "wp12_high_scores (20s)"
+  ]
+}
